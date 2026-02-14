@@ -111,7 +111,12 @@ static int ns_prog_page(uint32_t blk, uint32_t page)
         ns.pages[cur_page] = (uint8_t *)malloc(ns.page_size_oob);
         if(ns.pages[cur_page] == NULL)
             return -1;
-        memcpy((void*)ns.pages[cur_page], (void *)ns.buf, ns.page_size_oob);
+        memset((void *)(ns.pages[cur_page]), 0xff, ns.page_size_oob);
+        // program opration only turn '1' into '0'
+        // so we use bit and instead of memcpy()
+        for(size_t i = 0; i < ns.page_size_oob; i++){
+            ns.pages[cur_page][i] &= ns.buf[i];
+        }
     } else{
         // programing a page contents data, abort.
         printf("Error: trying to pragram a used page.\n");
