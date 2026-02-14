@@ -777,8 +777,6 @@ uint8_t gc(uint16_t count)
 
 int ftl_init()
 {
-
-    flash_chip_erase();
     get_index_serial();
     uint16_t blk = get_latest_index_blk();
     if(!blk && index_serial_buf[0] == (uint32_t)-1){
